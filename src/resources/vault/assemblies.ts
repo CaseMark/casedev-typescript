@@ -224,8 +224,10 @@ export interface AssemblyCreateParams {
   linearize?: boolean;
 
   /**
-   * Body param: Put every page upright on a US Letter sheet: portrait pages on a
-   * portrait sheet, landscape pages on a landscape sheet, other sizes scaled to fit
+   * Body param: Put every page upright on a US Letter sheet: a page whose text reads
+   * sideways or upside down is turned so it reads left to right, then portrait pages
+   * go on a portrait sheet and landscape pages on a landscape sheet, other sizes
+   * scaled to fit
    */
   pageSize?: 'letter';
 }
