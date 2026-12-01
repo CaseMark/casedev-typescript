@@ -256,12 +256,14 @@ export interface V1ProcessParams {
   features?: V1ProcessParams.Features;
 
   /**
-   * S3 bucket to store results
+   * @deprecated No longer supported. Results are stored by Case.dev and fetched with
+   * the download endpoints; requests that set this field are rejected with 400.
    */
   result_bucket?: string;
 
   /**
-   * S3 key prefix for results
+   * @deprecated No longer supported. Results are stored by Case.dev and fetched with
+   * the download endpoints; requests that set this field are rejected with 400.
    */
   result_prefix?: string;
 }
