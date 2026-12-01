@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.77.0](https://github.com/CaseMark/casedev-typescript/compare/v0.76.0...v0.77.0) (2026-12-01)
+
+
+### Features
+
+* **api:** api update ([b221e7d](https://github.com/CaseMark/casedev-typescript/commit/b221e7d15e8d6ca04c6de575e7233c55fa30ae50))
+
 ## [0.76.0](https://github.com/CaseMark/casedev-typescript/compare/v0.75.0...v0.76.0) (2026-12-01)
 
 
