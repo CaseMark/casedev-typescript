@@ -163,9 +163,9 @@ export class Connections extends APIResource {
   }
 
   /**
-   * Create a seven-day, replaceable IT approval link for a pending Microsoft
-   * connection. Approval does not connect an account. Only delegated document read
-   * scopes are requested.
+   * Create a seven-day, replaceable IT approval link for a pending Microsoft or
+   * Outlook connection. Approval does not connect an account. Only the connector's
+   * delegated read scopes are requested.
    */
   createMicrosoftAdminApproval(
     id: string,
