@@ -169,7 +169,7 @@ describe('resource connections', () => {
     await expect(
       client.connectors.v1.connections.createMicrosoftAdminApproval(
         'id',
-        { 'x-case-connector-subject': 'x-case-connector-subject' },
+        { tenant: 'tenant', 'x-case-connector-subject': 'x-case-connector-subject' },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(Casedev.NotFoundError);

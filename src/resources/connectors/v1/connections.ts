@@ -165,15 +165,18 @@ export class Connections extends APIResource {
   /**
    * Create a seven-day, replaceable IT approval link for a pending Microsoft or
    * Outlook connection. Approval does not connect an account. Only the connector's
-   * delegated read scopes are requested.
+   * delegated read scopes are requested. Pass the member's Microsoft organization as
+   * `tenant` so only that organization's administrators can approve; without it, an
+   * administrator of any organization can approve for their own.
    */
   createMicrosoftAdminApproval(
     id: string,
     params: ConnectionCreateMicrosoftAdminApprovalParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<ConnectionCreateMicrosoftAdminApprovalResponse> {
-    const { 'x-case-connector-subject': xCaseConnectorSubject } = params ?? {};
+    const { 'x-case-connector-subject': xCaseConnectorSubject, ...body } = params ?? {};
     return this._client.post(path`/connectors/v1/connections/${id}/microsoft-admin-approval`, {
+      body,
       ...options,
       headers: buildHeaders([
         {
@@ -784,8 +787,14 @@ export interface ConnectionCreateFolderParams {
 
 export interface ConnectionCreateMicrosoftAdminApprovalParams {
   /**
-   * Trusted application-user assertion derived from the authenticated application
-   * session.
+   * Body param: Microsoft organization to approve: its verified domain (for example,
+   * the domain of the member's work email) or tenant ID.
+   */
+  tenant?: string;
+
+  /**
+   * Header param: Trusted application-user assertion derived from the authenticated
+   * application session.
    */
   'x-case-connector-subject'?: string;
 }
