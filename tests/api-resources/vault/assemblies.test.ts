@@ -93,6 +93,7 @@ describe('resource assemblies', () => {
         quality: 'high',
       },
       linearize: true,
+      orientation: 'portrait',
       pageSize: 'letter',
     });
   });
