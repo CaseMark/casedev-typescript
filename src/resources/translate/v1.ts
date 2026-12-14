@@ -61,8 +61,9 @@ export class V1 extends APIResource {
 
   /**
    * Translate one TXT, DOCX, or searchable PDF document. DOCX and PDF translations
-   * preserve the source document format and retain as much layout and formatting as
-   * possible.
+   * use Google and retain as much layout and formatting as possible. For
+   * asynchronous Interpres PDF translation, use Vault object translation (POST
+   * /vault/{id}/objects/{objectId}/translate).
    *
    * @example
    * ```ts
