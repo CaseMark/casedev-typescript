@@ -26,6 +26,7 @@ describe('resource connections', () => {
     const response = await client.connectors.v1.connections.create({
       provider: 'box',
       return_url: 'return_url',
+      expected_account_email: 'dev@stainless.com',
       scope_tier: 'box.readwrite',
       'x-case-connector-subject': 'x-case-connector-subject',
     });

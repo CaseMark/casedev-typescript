@@ -629,6 +629,14 @@ export interface ConnectionCreateParams {
   return_url: string;
 
   /**
+   * Body param: Verified member email asserted by the authenticated server, never
+   * browser input. Required for subject-scoped communications. For imports, supply
+   * only when the provider returns a matching email; otherwise confirm the connected
+   * account before importing.
+   */
+  expected_account_email?: string;
+
+  /**
    * Body param: Provider-specific OAuth permission tier. Omit to use the provider's
    * default. Use microsoft.account.read to let Microsoft choose a personal or
    * work/school account. Existing explicit microsoft.read and
