@@ -5,11 +5,15 @@ import * as SessionsAPI from './sessions';
 import {
   SessionCancelParams,
   SessionCreateParams,
+  SessionDeleteOwnerIndexParams,
   SessionDeleteParams,
+  SessionIndexParams,
   SessionIngestEventsParams,
   SessionReplaceScopeParams,
+  SessionRetrieveChunksParams,
   SessionRetrieveEventsParams,
   SessionRetrieveMessagesParams,
+  SessionSearchParams,
   SessionSendRpcParams,
   Sessions,
 } from './sessions';
@@ -26,10 +30,14 @@ export declare namespace V1 {
     type SessionCreateParams as SessionCreateParams,
     type SessionDeleteParams as SessionDeleteParams,
     type SessionCancelParams as SessionCancelParams,
+    type SessionDeleteOwnerIndexParams as SessionDeleteOwnerIndexParams,
+    type SessionIndexParams as SessionIndexParams,
     type SessionIngestEventsParams as SessionIngestEventsParams,
     type SessionReplaceScopeParams as SessionReplaceScopeParams,
+    type SessionRetrieveChunksParams as SessionRetrieveChunksParams,
     type SessionRetrieveEventsParams as SessionRetrieveEventsParams,
     type SessionRetrieveMessagesParams as SessionRetrieveMessagesParams,
+    type SessionSearchParams as SessionSearchParams,
     type SessionSendRpcParams as SessionSendRpcParams,
   };
 }

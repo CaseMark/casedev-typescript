@@ -70,6 +70,46 @@ export class Sessions extends APIResource {
   }
 
   /**
+   * Removes all indexed conversation chunks for an owned Linc session and resets its
+   * indexing watermark.
+   */
+  deleteIndex(id: string, options?: RequestOptions): APIPromise<void> {
+    return this._client.delete(path`/linc/v1/sessions/${id}/index`, {
+      ...options,
+      headers: buildHeaders([{ Accept: '*/*' }, options?.headers]),
+    });
+  }
+
+  /**
+   * Removes all indexed conversation chunks belonging to the caller organization and
+   * ownerKey. Intended for user deletion and privacy compliance.
+   */
+  deleteOwnerIndex(params: SessionDeleteOwnerIndexParams, options?: RequestOptions): APIPromise<void> {
+    const { ownerKey } = params;
+    return this._client.delete('/linc/v1/sessions/index', {
+      query: { ownerKey },
+      ...options,
+      headers: buildHeaders([{ Accept: '*/*' }, options?.headers]),
+    });
+  }
+
+  /**
+   * Enqueues (or runs synchronously when sync=true) incremental conversation
+   * chunking and embedding for an owned Linc session.
+   */
+  index(
+    id: string,
+    body: SessionIndexParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<void> {
+    return this._client.post(path`/linc/v1/sessions/${id}/index`, {
+      body,
+      ...options,
+      headers: buildHeaders([{ Accept: '*/*' }, options?.headers]),
+    });
+  }
+
+  /**
    * Runtime ingest endpoint for sandbox runtimes. Frames are persisted for replay;
    * terminal frames emit the durable Linc session ended webhook.
    */
@@ -89,6 +129,22 @@ export class Sessions extends APIResource {
   replaceScope(id: string, body: SessionReplaceScopeParams, options?: RequestOptions): APIPromise<void> {
     return this._client.put(path`/linc/v1/sessions/${id}/scope`, {
       body,
+      ...options,
+      headers: buildHeaders([{ Accept: '*/*' }, options?.headers]),
+    });
+  }
+
+  /**
+   * Returns full indexed conversation chunks by 0-based chunk index (maximum 10
+   * chunks per call) to expand surrounding context around a session search hit.
+   */
+  retrieveChunks(
+    id: string,
+    query: SessionRetrieveChunksParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<void> {
+    return this._client.get(path`/linc/v1/sessions/${id}/chunks`, {
+      query,
       ...options,
       headers: buildHeaders([{ Accept: '*/*' }, options?.headers]),
     });
@@ -132,6 +188,20 @@ export class Sessions extends APIResource {
    */
   retrieveState(id: string, options?: RequestOptions): APIPromise<void> {
     return this._client.get(path`/linc/v1/sessions/${id}/state`, {
+      ...options,
+      headers: buildHeaders([{ Accept: '*/*' }, options?.headers]),
+    });
+  }
+
+  /**
+   * Search across indexed Linc conversation chunks using parallel semantic vector
+   * search (casemark/embed-v2) and full-text lexical search (english + normalized
+   * simple tokens for hard numbers, phone numbers, dates, and codes), fused via
+   * Reciprocal Rank Fusion.
+   */
+  search(body: SessionSearchParams, options?: RequestOptions): APIPromise<void> {
+    return this._client.post('/linc/v1/sessions/search', {
+      body,
       ...options,
       headers: buildHeaders([{ Accept: '*/*' }, options?.headers]),
     });
@@ -193,6 +263,12 @@ export interface SessionCreateParams {
   includeDocumentTemplates?: boolean | null;
 
   /**
+   * Body param: Opt-in flag enabling asynchronous conversation chunking and hybrid
+   * RAG indexing after each agent turn completes.
+   */
+  indexEnabled?: boolean;
+
+  /**
    * Body param
    */
   model?: string | null;
@@ -204,6 +280,12 @@ export interface SessionCreateParams {
    * context.
    */
   modelFallbacks?: Array<string>;
+
+  /**
+   * Body param: Optional caller-defined opaque owner identifier used to scope
+   * cross-session hybrid RAG search.
+   */
+  ownerKey?: string | null;
 
   /**
    * Body param: indefinite keeps the runtime and its saved state until the session
@@ -249,6 +331,12 @@ export interface SessionCreateParams {
    * native session starts.
    */
   skillSlugs?: Array<string> | null;
+
+  /**
+   * Body param: Optional flat string key-value tags stored on indexed session chunks
+   * for caller filtering.
+   */
+  tags?: { [key: string]: string } | null;
 
   /**
    * Body param
@@ -338,6 +426,23 @@ export interface SessionCancelParams {
   [k: string]: unknown;
 }
 
+export interface SessionDeleteOwnerIndexParams {
+  /**
+   * Opaque ownerKey whose indexed chunks should be purged.
+   */
+  ownerKey: string;
+}
+
+export interface SessionIndexParams {
+  forceReindex?: boolean;
+
+  ownerKey?: string | null;
+
+  sync?: boolean;
+
+  tags?: { [key: string]: string } | null;
+}
+
 export interface SessionIngestEventsParams {
   /**
    * Native Linc event frames to persist for replay.
@@ -382,6 +487,19 @@ export namespace SessionReplaceScopeParams {
 
     vaultId: string;
   }
+}
+
+export interface SessionRetrieveChunksParams {
+  /**
+   * 0-based ending chunk index (inclusive). Defaults to start. Maximum window is 10
+   * chunks.
+   */
+  end?: number;
+
+  /**
+   * 0-based starting chunk index (inclusive).
+   */
+  start?: number;
 }
 
 export interface SessionRetrieveEventsParams {
@@ -434,6 +552,49 @@ export interface SessionRetrieveMessagesParams {
   limit?: number;
 }
 
+export interface SessionSearchParams {
+  /**
+   * Search query (concepts, ideas, decisions, or hard numbers).
+   */
+  query: string;
+
+  /**
+   * Optional Linc session IDs to exclude (for example, the active session).
+   */
+  excludeSessionIds?: Array<string>;
+
+  maxChunksPerSession?: number;
+
+  method?: 'hybrid' | 'vector' | 'lexical';
+
+  /**
+   * Optional opaque owner scope set at session creation.
+   */
+  ownerKey?: string;
+
+  /**
+   * Optional allowlist of Linc session IDs to search.
+   */
+  sessionIds?: Array<string>;
+
+  /**
+   * Optional inclusive lower bound on chunk message timestamp (ISO-8601).
+   */
+  since?: string;
+
+  /**
+   * Optional flat key-value tag filter (JSONB containment).
+   */
+  tags?: { [key: string]: string };
+
+  topK?: number;
+
+  /**
+   * Optional inclusive upper bound on chunk message timestamp (ISO-8601).
+   */
+  until?: string;
+}
+
 export interface SessionSendRpcParams {
   /**
    * Native Pi/Linc RPC command type. Prompt commands also require a string id for
@@ -454,10 +615,14 @@ export declare namespace Sessions {
     type SessionCreateParams as SessionCreateParams,
     type SessionDeleteParams as SessionDeleteParams,
     type SessionCancelParams as SessionCancelParams,
+    type SessionDeleteOwnerIndexParams as SessionDeleteOwnerIndexParams,
+    type SessionIndexParams as SessionIndexParams,
     type SessionIngestEventsParams as SessionIngestEventsParams,
     type SessionReplaceScopeParams as SessionReplaceScopeParams,
+    type SessionRetrieveChunksParams as SessionRetrieveChunksParams,
     type SessionRetrieveEventsParams as SessionRetrieveEventsParams,
     type SessionRetrieveMessagesParams as SessionRetrieveMessagesParams,
+    type SessionSearchParams as SessionSearchParams,
     type SessionSendRpcParams as SessionSendRpcParams,
   };
 }
