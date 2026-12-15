@@ -234,11 +234,16 @@ Methods:
 - <code title="post /linc/v1/sessions">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">create</a>({ ...params }) -> void</code>
 - <code title="delete /linc/v1/sessions/{id}">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">delete</a>(id, { ...params }) -> void</code>
 - <code title="post /linc/v1/sessions/{id}/cancel">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">cancel</a>(id, { ...params }) -> void</code>
+- <code title="delete /linc/v1/sessions/{id}/index">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">deleteIndex</a>(id) -> void</code>
+- <code title="delete /linc/v1/sessions/index">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">deleteOwnerIndex</a>({ ...params }) -> void</code>
+- <code title="post /linc/v1/sessions/{id}/index">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">index</a>(id, { ...params }) -> void</code>
 - <code title="post /linc/v1/sessions/{id}/events/ingest">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">ingestEvents</a>(id, { ...params }) -> void</code>
 - <code title="put /linc/v1/sessions/{id}/scope">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">replaceScope</a>(id, { ...params }) -> void</code>
+- <code title="get /linc/v1/sessions/{id}/chunks">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">retrieveChunks</a>(id, { ...params }) -> void</code>
 - <code title="get /linc/v1/sessions/{id}/events">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">retrieveEvents</a>(id, { ...params }) -> void</code>
 - <code title="get /linc/v1/sessions/{id}/messages">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">retrieveMessages</a>(id, { ...params }) -> void</code>
 - <code title="get /linc/v1/sessions/{id}/state">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">retrieveState</a>(id) -> void</code>
+- <code title="post /linc/v1/sessions/search">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">search</a>({ ...params }) -> void</code>
 - <code title="post /linc/v1/sessions/{id}/rpc">client.linc.v1.sessions.<a href="./src/resources/linc/v1/sessions.ts">sendRpc</a>(id, { ...params }) -> void</code>
 
 # Matters
