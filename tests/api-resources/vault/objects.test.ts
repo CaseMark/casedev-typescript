@@ -135,6 +135,7 @@ describe('resource objects', () => {
   test('createPresignedURL: required and optional params', async () => {
     const response = await client.vault.objects.createPresignedURL('objectId', {
       id: 'id',
+      contentDisposition: 'contentDisposition',
       contentType: 'contentType',
       expiresIn: 60,
       operation: 'GET',
