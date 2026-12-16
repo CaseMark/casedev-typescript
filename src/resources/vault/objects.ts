@@ -1253,6 +1253,13 @@ export interface ObjectCreatePresignedURLParams {
   id: string;
 
   /**
+   * Body param: Content-Disposition the S3 response carries for GET (e.g.
+   * `attachment; filename="report.pdf"`), so browsers save the file instead of
+   * opening it. GET only.
+   */
+  contentDisposition?: string;
+
+  /**
    * Body param: Content type for PUT operations (optional, defaults to object's
    * content type)
    */
