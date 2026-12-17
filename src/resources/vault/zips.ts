@@ -138,6 +138,12 @@ export namespace ZipCreateParams {
      * case, without "." or ".." segments.
      */
     path: string;
+
+    /**
+     * Vault holding the object, when it is another vault of your organization.
+     * Defaults to this vault. The zip is stored, signed and reported under this vault.
+     */
+    vaultId?: string;
   }
 }
 
