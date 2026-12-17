@@ -88,3 +88,10 @@ export {
   type VaultSearchParams,
   type VaultUploadParams,
 } from './vault';
+export {
+  Zips,
+  type ZipCreateResponse,
+  type ZipRetrieveResponse,
+  type ZipCreateParams,
+  type ZipRetrieveParams,
+} from './zips';

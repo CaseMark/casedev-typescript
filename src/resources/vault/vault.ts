@@ -74,6 +74,8 @@ import {
   ObjectUpdateResponse,
   Objects,
 } from './objects';
+import * as ZipsAPI from './zips';
+import { ZipCreateParams, ZipCreateResponse, ZipRetrieveParams, ZipRetrieveResponse, Zips } from './zips';
 import * as EventsAPI from './events/events';
 import { Events } from './events/events';
 import { APIPromise } from '../../core/api-promise';
@@ -86,6 +88,7 @@ import { path } from '../../internal/utils/path';
  */
 export class Vault extends APIResource {
   assemblies: AssembliesAPI.Assemblies = new AssembliesAPI.Assemblies(this._client);
+  zips: ZipsAPI.Zips = new ZipsAPI.Zips(this._client);
   folders: FoldersAPI.Folders = new FoldersAPI.Folders(this._client);
   events: EventsAPI.Events = new EventsAPI.Events(this._client);
   groups: GroupsAPI.Groups = new GroupsAPI.Groups(this._client);
@@ -1144,6 +1147,7 @@ export interface VaultUploadParams {
 }
 
 Vault.Assemblies = Assemblies;
+Vault.Zips = Zips;
 Vault.Folders = Folders;
 Vault.Events = Events;
 Vault.Groups = Groups;
@@ -1178,6 +1182,14 @@ export declare namespace Vault {
     type AssemblyRetrieveResponse as AssemblyRetrieveResponse,
     type AssemblyCreateParams as AssemblyCreateParams,
     type AssemblyRetrieveParams as AssemblyRetrieveParams,
+  };
+
+  export {
+    Zips as Zips,
+    type ZipCreateResponse as ZipCreateResponse,
+    type ZipRetrieveResponse as ZipRetrieveResponse,
+    type ZipCreateParams as ZipCreateParams,
+    type ZipRetrieveParams as ZipRetrieveParams,
   };
 
   export {

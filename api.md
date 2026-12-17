@@ -600,6 +600,18 @@ Methods:
 - <code title="post /vault/{id}/assemblies">client.vault.assemblies.<a href="./src/resources/vault/assemblies.ts">create</a>(id, { ...params }) -> AssemblyCreateResponse</code>
 - <code title="get /vault/{id}/assemblies/{assemblyId}">client.vault.assemblies.<a href="./src/resources/vault/assemblies.ts">retrieve</a>(assemblyID, { ...params }) -> AssemblyRetrieveResponse</code>
 
+## Zips
+
+Types:
+
+- <code><a href="./src/resources/vault/zips.ts">ZipCreateResponse</a></code>
+- <code><a href="./src/resources/vault/zips.ts">ZipRetrieveResponse</a></code>
+
+Methods:
+
+- <code title="post /vault/{id}/zips">client.vault.zips.<a href="./src/resources/vault/zips.ts">create</a>(id, { ...params }) -> ZipCreateResponse</code>
+- <code title="get /vault/{id}/zips/{zipId}">client.vault.zips.<a href="./src/resources/vault/zips.ts">retrieve</a>(zipID, { ...params }) -> ZipRetrieveResponse</code>
+
 ## Folders
 
 Types:
