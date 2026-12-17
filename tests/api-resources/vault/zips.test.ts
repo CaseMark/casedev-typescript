@@ -25,7 +25,13 @@ describe('resource zips', () => {
 
   test('create: required and optional params', async () => {
     const response = await client.vault.zips.create('id', {
-      entries: [{ objectId: 'objectId', path: 'path' }],
+      entries: [
+        {
+          objectId: 'objectId',
+          path: 'path',
+          vaultId: 'vaultId',
+        },
+      ],
       filename: 'filename',
       'Idempotency-Key': 'x',
       clientReference: 'clientReference',
