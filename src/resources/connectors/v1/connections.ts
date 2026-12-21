@@ -419,6 +419,9 @@ export namespace ConnectionListResponse {
 }
 
 export interface ConnectionBrowseResponse {
+  /**
+   * Opaque handle for the next page, valid for one hour; null on the last page.
+   */
   cursor?: string | null;
 
   items?: Array<ConnectionBrowseResponse.Item>;
@@ -558,6 +561,9 @@ export interface ConnectionResolveLinkResponse {
 }
 
 export interface ConnectionSearchResponse {
+  /**
+   * Opaque handle for the next page, valid for one hour; null on the last page.
+   */
   cursor?: string | null;
 
   /**
@@ -730,7 +736,9 @@ export interface ConnectionBrowseParams {
   container?: string;
 
   /**
-   * Query param
+   * Query param: The cursor from the previous page of this listing, passed back
+   * exactly as received. Cursors expire after an hour; an expired or mismatched
+   * cursor returns 400 invalid_cursor.
    */
   cursor?: string;
 
@@ -867,7 +875,9 @@ export interface ConnectionSearchParams {
   container?: string;
 
   /**
-   * Query param
+   * Query param: The cursor from the previous page of this search, passed back
+   * exactly as received. Cursors expire after an hour; an expired or mismatched
+   * cursor returns 400 invalid_cursor.
    */
   cursor?: string;
 
