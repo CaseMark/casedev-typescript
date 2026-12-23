@@ -353,16 +353,19 @@ export class Objects extends APIResource {
 
   /**
    * Starts making the PDF version of a spreadsheet (.xlsx, .xlsm, .xlsb, .xls, .ods,
-   * .numbers, .csv, .tsv) or presentation (.pptx, .pptm, .ppt, .odp) object. These
-   * files get one automatically when they are ingested; call this for objects stored
-   * without ingestion, or with force=true to make it again. Each visible sheet
-   * prints on landscape Letter at 100% scale, down the rows and then across the
-   * columns, with no repeated header rows; hidden sheets, rows and columns are left
-   * out and listed. A presentation prints one page per visible slide at the slide's
-   * own size, without speaker notes; hidden slides are left out, and `sheets` is
-   * empty. The PDF is a copy: the object, its text and its search index are
-   * unchanged. Completion is reported through vault.object.pdf.completed or
-   * vault.object.pdf.failed; download it with GET
+   * .numbers, .csv, .tsv), presentation (.pptx, .pptm, .ppt, .odp) or Word document
+   * (.docx, .docm, .doc, .rtf, .odt). Spreadsheets and presentations get one
+   * automatically when ingested. Word documents get one only on request. You can
+   * also request a PDF for objects stored without ingestion. Use force=true to
+   * remake a completed PDF. Each visible sheet prints on landscape Letter at 100%
+   * scale, down the rows and then across the columns, with no repeated header rows.
+   * Hidden sheets, rows and columns are left out and listed. A presentation prints
+   * one page per visible slide at the slide's own size, without speaker notes.
+   * Hidden slides are left out, and `sheets` is empty. A Word document prints every
+   * page at its own page size, without comments. Its `sheets` list is empty and
+   * nothing is skipped. The PDF is a copy. The object, its text and its search index
+   * are unchanged. Completion is reported through vault.object.pdf.completed or
+   * vault.object.pdf.failed. Download it with GET
    * /vault/{id}/objects/{objectId}/download?format=pdf.
    *
    * @example
