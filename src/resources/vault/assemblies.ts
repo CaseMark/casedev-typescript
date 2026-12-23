@@ -301,6 +301,12 @@ export namespace AssemblyCreateParams {
        * false leaves these pages unstamped; they use up no Bates number
        */
       bates?: boolean;
+
+      /**
+       * Degrees clockwise to turn these pages from how a viewer shows them, instead of
+       * detecting which way their text runs. Needs pageSize "letter".
+       */
+      turn?: 90 | 180 | 270;
     }
 
     /**
