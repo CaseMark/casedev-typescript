@@ -533,16 +533,28 @@ Methods:
 
 Types:
 
-- <code><a href="./src/resources/translate/v1.ts">V1DetectResponse</a></code>
-- <code><a href="./src/resources/translate/v1.ts">V1ListLanguagesResponse</a></code>
-- <code><a href="./src/resources/translate/v1.ts">V1TranslateResponse</a></code>
+- <code><a href="./src/resources/translate/v1/v1.ts">V1DetectResponse</a></code>
+- <code><a href="./src/resources/translate/v1/v1.ts">V1ListLanguagesResponse</a></code>
+- <code><a href="./src/resources/translate/v1/v1.ts">V1TranslateResponse</a></code>
+- <code><a href="./src/resources/translate/v1/v1.ts">V1TranslateDocumentResponse</a></code>
 
 Methods:
 
-- <code title="post /translate/v1/detect">client.translate.v1.<a href="./src/resources/translate/v1.ts">detect</a>({ ...params }) -> V1DetectResponse</code>
-- <code title="get /translate/v1/languages">client.translate.v1.<a href="./src/resources/translate/v1.ts">listLanguages</a>({ ...params }) -> V1ListLanguagesResponse</code>
-- <code title="post /translate/v1/translate">client.translate.v1.<a href="./src/resources/translate/v1.ts">translate</a>({ ...params }) -> V1TranslateResponse</code>
-- <code title="post /translate/v1/document">client.translate.v1.<a href="./src/resources/translate/v1.ts">translateDocument</a>({ ...params }) -> Response</code>
+- <code title="post /translate/v1/detect">client.translate.v1.<a href="./src/resources/translate/v1/v1.ts">detect</a>({ ...params }) -> V1DetectResponse</code>
+- <code title="get /translate/v1/languages">client.translate.v1.<a href="./src/resources/translate/v1/v1.ts">listLanguages</a>({ ...params }) -> V1ListLanguagesResponse</code>
+- <code title="post /translate/v1/translate">client.translate.v1.<a href="./src/resources/translate/v1/v1.ts">translate</a>({ ...params }) -> V1TranslateResponse</code>
+- <code title="post /translate/v1/document">client.translate.v1.<a href="./src/resources/translate/v1/v1.ts">translateDocument</a>({ ...params }) -> V1TranslateDocumentResponse</code>
+
+### Jobs
+
+Types:
+
+- <code><a href="./src/resources/translate/v1/jobs.ts">JobRetrieveResponse</a></code>
+
+Methods:
+
+- <code title="get /translate/v1/jobs/{id}">client.translate.v1.jobs.<a href="./src/resources/translate/v1/jobs.ts">retrieve</a>(id) -> JobRetrieveResponse</code>
+- <code title="get /translate/v1/jobs/{id}/download">client.translate.v1.jobs.<a href="./src/resources/translate/v1/jobs.ts">download</a>(id) -> Response</code>
 
 # Usage
 

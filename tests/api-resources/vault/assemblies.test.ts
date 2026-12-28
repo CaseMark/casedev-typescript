@@ -45,7 +45,9 @@ describe('resource assemblies', () => {
               end: 1,
               source: 0,
               start: 1,
+              addTurn: 90,
               bates: true,
+              turn: 90,
             },
           ],
           bates: {
