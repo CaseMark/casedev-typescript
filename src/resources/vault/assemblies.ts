@@ -298,6 +298,13 @@ export namespace AssemblyCreateParams {
       start: number;
 
       /**
+       * Degrees clockwise to turn these pages further, from where they would otherwise
+       * land on the sheet: by `turn`, the detected text direction or `orientation`.
+       * Needs pageSize "letter".
+       */
+      addTurn?: 90 | 180 | 270;
+
+      /**
        * false leaves these pages unstamped; they use up no Bates number
        */
       bates?: boolean;
